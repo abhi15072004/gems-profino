@@ -11,6 +11,47 @@ Open `index.html` in a browser and it works.
 
 ---
 
+## At a glance
+
+**Tech stack:** semantic HTML5, one stylesheet (`assets/css/styles.css`, CSS
+custom properties for every colour), one vanilla JavaScript file
+(`assets/js/main.js`, no libraries), Google Fonts, Web3Forms for lead
+delivery. Python scripts in `tools/` were used only to author shared page
+markup.
+
+**Features**
+
+- **Loan pages** — home loan, loan against property, business loan and car
+  loan, each a separate page targeting its own search keyword, with an FAQ.
+- **EMI calculator** — `emi-calculator.html`, one estimate with a tab per loan
+  type (deep-linkable, e.g. `#car`). Amount, tenure and rate are sliders; the
+  standard reducing-balance formula `EMI = P·r·(1+r)^n / ((1+r)^n − 1)` runs
+  in `emiFor()` in `main.js`, with total interest and total payable shown.
+  "Check what I qualify for" carries the amount and loan type into the form.
+- **Lead forms** — on the home, loan, contact, EMI calculator and partner
+  pages. Client-side validation (name, 10-digit Indian mobile, loan type,
+  consent), a honeypot field on the loan forms against bots, UTM/gclid capture, then a POST to
+  the Web3Forms API, which emails the lead. Success goes to `thank-you.html`;
+  failure shows an error with a WhatsApp fallback link.
+- **SEO** — unique title, description and canonical per page, Open Graph tags,
+  `sitemap.xml`, `robots.txt` (AI crawlers explicitly allowed, the thank-you
+  page excluded), `llms.txt`, and schema.org JSON-LD: `FinancialService`,
+  `WebSite`, `Service`, `FAQPage` and `BreadcrumbList`.
+- **Tracking hooks** — GA4 / Google Ads / Meta Pixel events (`generate_lead`,
+  `conversion`, `whatsapp_click`, `slip_apply`), switched on by pasting IDs into
+  `CONFIG.tracking`.
+- **WhatsApp contact**, privacy policy (DPDP Act 2023 draft), terms with a DSA
+  disclaimer, security headers, accessible keyboard focus and reduced motion.
+
+**Hosting (current):** a VPS — Caddy terminates HTTPS with automatic
+certificates and proxies to nginx, which serves the files with the same
+redirects and headers as `vercel.json`. Deploys pipe `git archive main` over
+SSH to a script that keeps the previous version for one-command rollback. The
+site was on Vercel first (see "Deploying" below); the Vercel preview hosts send
+`noindex`.
+
+---
+
 ## Status
 
 Live since 23 September 2026 with real client content. Every `class="tbc"`
